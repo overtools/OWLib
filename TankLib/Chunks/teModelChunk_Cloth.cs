@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace TankLib.Chunks {
     public class teModelChunk_Cloth : IChunk {
@@ -76,11 +78,36 @@ namespace TankLib.Chunks {
             public teResourceGUID UnknownGuidx81;
             public long unknown2;
             public teResourceGUID Unknown3;
-            public long Ow225_New1;
             public long Unknown4;
             public long Unknown5;
             public long Unknown6;
-            public long Ow225_New2;
+            // 344 bytes since 2.26. 2.25 had two more fields (360 bytes), one after Unknown3 and one after Unknown6
+            // so only the part up to Unknown3 is valid for both. see GetDescSize
+        }
+
+        // the current size, and the 16 bytes longer one from before 2.26
+        private static readonly int[] s_descSizes = [Marshal.SizeOf<ClothDesc>(), Marshal.SizeOf<ClothDesc>() + 16];
+
+        /// <summary>The chunk doesn't say how big a description is, so find the size that puts every piece's name where it should be</summary>
+        private int GetDescSize(BinaryReader reader) {
+            var nameOffset = (int)Marshal.OffsetOf<DominoClothData>(nameof(DominoClothData.Name));
+            foreach (var size in s_descSizes) {
+                var fits = true;
+                for (ulong i = 0; i < Header.Count && fits; i++) {
+                    var namePos = Header.Offset + (long)i * size + nameOffset;
+                    if (namePos + 32 > reader.BaseStream.Length) {
+                        fits = false;
+                        break;
+                    }
+                    reader.BaseStream.Position = namePos;
+                    var name = Encoding.Latin1.GetString(reader.ReadBytes(32));
+
+                    // 0x20-0x7E are the printable ASCII characters (space to ~), then zero padding up to the end
+                    fits = Regex.IsMatch(name, @"^[\x20-\x7E]+\0*\z");
+                }
+                if (fits) return size;
+            }
+            return s_descSizes[0];
         }
 
         private struct VertexDriverWeight {
@@ -112,13 +139,13 @@ namespace TankLib.Chunks {
         public void Parse(Stream input) {
             using BinaryReader reader = new BinaryReader(input);
             Header = reader.Read<ClothHeader>();
-            reader.BaseStream.Position = Header.Offset;
+            var descSize = GetDescSize(reader);
 
             Pieces = new ClothPiece[Header.Count];
-            
+
             for (ulong i = 0; i < Header.Count; i++) {
+                reader.BaseStream.Position = Header.Offset + (long)i * descSize;
                 var descriptor = reader.Read<ClothDesc>();
-                long nextDescriptorPos = reader.BaseStream.Position;
 
                 reader.BaseStream.Position = descriptor.m_dominoData.m_vertexFollowerBoneIndices;
                 var followerBoneIndices = reader.ReadArray<short>(descriptor.m_dominoData.m_vertexCount);
@@ -154,7 +181,6 @@ namespace TankLib.Chunks {
                     Vertices = nodes,
                     BoneToDriverMap = boneToDriverMap
                 };
-                reader.BaseStream.Position = nextDescriptorPos;
             }
         }
 
