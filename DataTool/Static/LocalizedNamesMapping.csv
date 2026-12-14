@@ -44,6 +44,7 @@ A,75,widow
 542,75,demon
 570,75,doctrin
 570,75,doctorine
+57F,75,chudson
 ; Normal Hero Localization Mapping,,
 ;deDE,,
 2,75,reaper
@@ -100,6 +101,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;enUS,,
 2,75,reaper
 3,75,tracer
@@ -155,6 +157,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;esES,,
 2,75,reaper
 3,75,tracer
@@ -210,6 +213,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;esMX,,
 2,75,reaper
 3,75,tracer
@@ -265,6 +269,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;frFR,,
 2,75,faucheur
 3,75,tracer
@@ -320,6 +325,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;itIT,,
 2,75,reaper
 3,75,tracer
@@ -375,6 +381,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;jaJP,,
 2,75,リーパー
 3,75,トレーサー
@@ -430,6 +437,7 @@ DD,75,メイ
 52C,75,シオン
 542,75,d.mon
 570,75,ドクトリン
+57F,75,ハドソン
 ;koKR,,
 2,75,리퍼
 3,75,트레이서
@@ -485,6 +493,7 @@ DD,75,메이
 52C,75,시온
 542,75,d.mon
 570,75,독트린
+57F,75,허드슨
 ;plPL,,
 2,75,żniwiarz
 3,75,smuga
@@ -540,6 +549,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;ptBR,,
 2,75,reaper
 3,75,tracer
@@ -595,6 +605,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doctrine
+57F,75,hudson
 ;ruRU,,
 2,75,жнец
 3,75,трейсер
@@ -650,6 +661,7 @@ DD,75,мэй
 52C,75,сион
 542,75,d.mon
 570,75,догмат
+57F,75,хадсон
 ;thTH,,
 2,75,รีปเปอร์
 3,75,เทรเซอร์
@@ -705,6 +717,7 @@ DD,75,เหมย
 52C,75,ชิออน
 542,75,ดีม่อน
 570,75,ด็อกทริน
+57F,75,ฮัดสัน
 ;trTR,,
 2,75,reaper
 3,75,tracer
@@ -760,6 +773,7 @@ DD,75,mei
 52C,75,shion
 542,75,d.mon
 570,75,doktrin
+57F,75,hudson
 ;zhCN,,
 2,75,死神
 3,75,猎空
@@ -815,6 +829,7 @@ DD,75,美
 52C,75,死怨
 542,75,d.mon
 570,75,血律
+57F,75,哈德逊
 ;zhTW,,
 2,75,死神
 3,75,閃光
@@ -870,3 +885,4 @@ DD,75,小美
 52C,75,死怨
 542,75,d.mon
 570,75,血律
+57F,75,哈德遜
